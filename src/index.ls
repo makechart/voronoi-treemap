@@ -80,6 +80,12 @@ mod = ({context}) ->
     @partial = @partial.slice 0, (@cfg.{}voronoi.max-count or 100)
     @total = @partial.reduce(((a,b) -> a + b.area), 0)
     @cats = Array.from(new Set(@partial.map (d) -> d.category)).filter -> it?
+    # 配色依資料順序 ( 第一次出現的順序 ) 先分好, 圖例 ( 依 partial, 可能按大小排過 ) 才不會先拿色: 不然換 palette 時 tint.set 會 reset,
+    # 顏色就跟著畫了幾次而變, 只畫一次的分享頁與重畫多次的編輯器不一樣
+    # 也要先 reset, 不然換資料後舊類別還佔著色號
+    @tint.reset!
+    if @cfg.palette => @tint.set @cfg.palette
+    Array.from(new Set(@data.map (d) -> d.category)).filter(-> it?).map ~> @tint.get it
     @legend.data @cats.map -> {key: it, text: it}
 
   resize: ->
