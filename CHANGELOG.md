@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.7
+
+ - fix bug: colors depended on how many times the chart was drawn ( the legend, in a different order than the marks, took colors first, and setting the palette reset that only on the first draw ), so the editor and the shared page could color categories differently. colors are now assigned in data order ( first appearance gets the first color ). snapshots updated
+
+
 ## v0.0.6
 
  - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
