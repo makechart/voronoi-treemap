@@ -1,6 +1,6 @@
 module.exports =
   pkg:
-    name: '@makechart/voronoi-treemap', version: '0.0.2'
+    name: '@makechart/voronoi-treemap', version: '0.0.8'
     # lite: 不帶 d3 的 base ( 見 @plotdb/chart utils )
     extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     dependencies: [
@@ -28,6 +28,27 @@ mod = ({context}) ->
       name: {key: \name}
       area: {key: \val}
       category: {key: \cat}
+  # 樣式預設集: 網站先把設定重設成預設值, 再深度合併 config. 所以只寫跟預設不同的部分
+  styles:
+    * id: \default, name: {en: "Default", "zh-TW": "預設"}, config: {}
+    # 粗白邊, 區塊像一片片分開的拼圖
+    * id: \tiles, name: {en: "Tiles", "zh-TW": "拼塊"}
+      config: border: {stroke-width: 5}
+    # 深色粗框配鮮豔的色塊, 像彩繪玻璃
+    * id: \glass, name: {en: "Stained glass", "zh-TW": "彩繪玻璃"}
+      config:
+        border: {color: \#26292e, stroke-width: 3}
+        palette: {colors: <[#e63946 #f4a261 #e9c46a #2a9d8f #457b9d #8338ec]>}
+    # 深色底, 邊界與底色相同
+    * id: \dark, name: {en: "Dark", "zh-TW": "深色"}
+      config:
+        background: \#1d2125
+        color: \#e8eaed
+        border: {color: \#1d2125, stroke-width: 2}
+        palette: {colors: <[#48cae4 #ffd166 #ff5d8f #9be564 #c77dff]>}
+    # 圖例在下, 讓區塊用滿寬度
+    * id: \wide, name: {en: "Legend below", "zh-TW": "圖例在下"}
+      config: legend: {position: \bottom, actions: false}
   config: chart.utils.config.from({
     preset: \default
     label: \label

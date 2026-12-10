@@ -48,3 +48,11 @@ mctest.suite do
               for j from 0 til 10 => c.anim.step 16
               ctx.capture "f#{i * 10}"
         * layout.2
+
+# 樣式預設集 ( mod.styles ): 直接拿 mod 裡的 config 套, 跟網站一樣只合併部分設定, 再照 layout 跑完版面
+style = (id) -> (c) -> c.config c.mod.styles.find(-> it.id == id).config
+mctest.suite do
+  size: [480, 400]
+  data: many: mk 40
+  cases: <[default tiles glass dark wide]>.map (id) ->
+    name: "style-#id", data: \many, steps: [style(id)] ++ layout

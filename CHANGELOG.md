@@ -1,5 +1,11 @@
 # Change Logs
 
+## v0.0.8
+
+ - add style presets ( `mod.styles` ): default, tiles ( 拼塊 ), glass ( 彩繪玻璃 ), dark ( 深色 ), wide ( 圖例在下 )
+ - sync `pkg.version` in the module with `package.json`
+
+
 ## v0.0.7
 
  - fix bug: colors depended on how many times the chart was drawn ( the legend, in a different order than the marks, took colors first, and setting the palette reset that only on the first draw ), so the editor and the shared page could color categories differently. colors are now assigned in data order ( first appearance gets the first color ). snapshots updated
